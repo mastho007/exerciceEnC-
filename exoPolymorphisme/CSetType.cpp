@@ -11,10 +11,13 @@ CSetType::CSetType()
     m_cardinal = 0;
     m_capacite = 0;
     m_index = 0;
+
+    cout << "Appel du c'tor par default CSetType." << endl;
 }
 
 CSetType::~CSetType()
 {
+    cout << "Appel du d'tor CSetType." << endl;
     // on supprime l'espace des éléments du tab de pointeur
     for (int i = 0; i < m_cardinal; i++)
     {
