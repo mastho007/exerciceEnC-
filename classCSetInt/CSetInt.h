@@ -46,17 +46,16 @@ public:
 
     static int getNbreTotObjet();
 
-
-    
-    // Vérifie si l'entier existe déja dans l'ensemble d'entier contenu dans le tableau
+    //*********************************************************************************************************************************************************************
+    // Vérifie si l'entier existe déja dans l'ensemble d'entier contenu dans le tableau -> entierExisteDeja
+    // Vérifie si le nombre d'éléments dans le tableau n'est pas égal ou supérieur à la taille max du tableau -> atteintCapaciteMax
+    // Ajoute un entier au tableau d'entier si les 2 conditions on été vérifiées précédemment(nouvel entier et il reste de la place dans le tableau) -> ajouterUnEntier
+    //*********************************************************************************************************************************************************************
     bool entierExisteDeja(int entierAajouter) const;
 
-    // Vérifie si le nombre d'éléments dans le tableau n'est pas égal ou supérieur à la taille max du tableau
     bool atteintCapaciteMax() const;
 
-    // Ajoute un entier au tableau d'entier si les 2 conditions on été vérifiées précédemment(nouvel entier et il reste de la place dans le tableau)
     Etat ajouterUnEntier(int entier);
-
 
     //------------------------------------------------
     // Opérateurs de conversion
@@ -71,5 +70,4 @@ public:
     CSetInt &operator<(int entierAajouter);
 
     int operator[](int dValeur) const;
-
 };
