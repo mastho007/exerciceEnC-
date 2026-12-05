@@ -1,0 +1,16 @@
+propositions			templates		prototypes utilisé
+
+
+a				I			fct(int, int)
+
+b				
+
+c
+
+d
+
+e
+
+f
+
+g

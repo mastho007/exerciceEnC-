@@ -1,0 +1,7 @@
+appel correct			prototype
+
+a				fct(int, int, int)
+
+b 				fct(int, float, int)
+
+d				fct(char*, int, char*)
