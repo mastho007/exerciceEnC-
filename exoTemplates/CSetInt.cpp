@@ -172,3 +172,19 @@ int CSetInt::operator[](int dValeur) const
 
 	return entierExisteDeja(dValeur);
 }
+
+
+
+ostream& operator <<(ostream& oOstream, const CSetInt& oCSetInt){
+
+oOstream << "Objet CSetInt qui contient " << oCSetInt.getCardinal() << " elements : ";
+
+for (int i = 0; i < oCSetInt.m_cardinal; i++)
+{
+	oOstream << oCSetInt.m_ptrTab[i] << " ";
+
+}
+oOstream << endl;
+
+	return oOstream;
+}

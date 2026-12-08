@@ -1,7 +1,6 @@
 #include "CReallocate.h"
 #include "CSetInt.h"
 
-
 //********************************************************************************//
 // 1. fonction template qui calcule le carré d'un nombre selon son type
 //********************************************************************************//
@@ -20,7 +19,7 @@ template <typename T>
 T Somme(const T *pTab, int dNbrElem)
 {
 
-    if (pTab != nullptr && dNbrElem > 0)
+    if (pTab == nullptr || dNbrElem <= 0)
     {
         return T{};
     }
@@ -40,9 +39,58 @@ T Somme(const T *pTab, int dNbrElem)
 int main(int argc, char const *argv[])
 {
 
-    CSetInt oCSetInt;
+    //------------------------------------
+    // 1. initialisation de l'objet CSetInt
+    //------------------------------------
+    CSetInt oCSetInt1;
+    oCSetInt1.ajouterUnEntier(5);
+    oCSetInt1.ajouterUnEntier(6);
+    oCSetInt1.ajouterUnEntier(7);
 
-    
+    CSetInt oCSetInt2;
+    oCSetInt2.ajouterUnEntier(8);
+    oCSetInt2.ajouterUnEntier(9);
+    oCSetInt2.ajouterUnEntier(10);
+
+    //--------------------------------------------------------------------------
+    // 2. initialisation de l'objet CReallocate et ajout d'objet dans le tableau
+    //--------------------------------------------------------------------------
+    CReallocate<CSetInt> oReallocate(2);
+
+    oReallocate[0] = oCSetInt1;
+    oReallocate[1] = oCSetInt2;
+
+    oReallocate.Afficher();
+
+    //--------------------------------------------------------------------------
+    // 3. Test de l'agrandissement d'un tableau
+    //--------------------------------------------------------------------------
+
+    oReallocate.changerTaille(4);
+
+    CSetInt oCSetInt3;
+    oCSetInt3.ajouterUnEntier(9);
+    oCSetInt3.ajouterUnEntier(10);
+    oCSetInt3.ajouterUnEntier(11);
+
+    CSetInt oCSetInt4;
+    oCSetInt4.ajouterUnEntier(12);
+    oCSetInt4.ajouterUnEntier(13);
+    oCSetInt4.ajouterUnEntier(14);
+
+    oReallocate[2] = oCSetInt3;
+    oReallocate[3] = oCSetInt4;
+
+    oReallocate.Afficher();
+
+
+    //--------------------------------------------
+    // 3. Test du rétrercissement d'un tableau
+    //--------------------------------------------
+
+    oReallocate.changerTaille(1);
+
+    oReallocate.Afficher();
 
 
 

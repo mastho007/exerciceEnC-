@@ -1,4 +1,6 @@
-
+#pragma once
+#include <iostream>
+using namespace std;
 
 class CSetInt
 {
@@ -70,4 +72,9 @@ public:
     CSetInt &operator<(int entierAajouter);
 
     int operator[](int dValeur) const;
+
+    friend ostream& operator <<(ostream& oOstream, const CSetInt& oCSetInt);
+
+
+
 };
