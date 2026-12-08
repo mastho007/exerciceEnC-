@@ -1,3 +1,5 @@
+#include "CReallocate.h"
+#include "CSetInt.h"
 
 
 //********************************************************************************//
@@ -37,6 +39,11 @@ T Somme(const T *pTab, int dNbrElem)
 
 int main(int argc, char const *argv[])
 {
+
+    CSetInt oCSetInt;
+
+    
+
 
 
 

@@ -3,14 +3,14 @@ propositions			templates		prototypes utilisé
 
 a				I			fct(int, int)
 
-b				
+b				I			fct(float, float)
 
-c
+c				IV			fct(int, float)
 
-d
+d				I			fct(int, double)
 
-e
+e				II et I			fct(int*, int) -> ambiguité entre template I et II
 
-f
+f				II et I			fct(int*, float) -> ambiguité entre template I et II
 
-g
+g				III			fct(int*, int*, int*)
