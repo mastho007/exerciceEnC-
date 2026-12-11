@@ -97,7 +97,7 @@ int CReallocate<T>::min(int premier, int second)
 
 //-------------------------------------------------------------------------------------------------------------------------------------
 // si nouvelleTaille < 0 -> la fonction ne fait rien, elle affiche juste l'erreur de la demande.
-// si nouvelleTaille = 0 -> on supprime les éléments du tableau et la taille actuelle devient = 0
+// si nouvelleTaille = 0 -> on supprime les éléments du tableau et la taille actuelle devient = 0 et le pointeur tableau = nullptr
 // si nouvelleTaille > 0 tailleActuelle -> on créé un tableau de cette taille et on copie les éléments puis on supprime l'ancien tableau
 //-------------------------------------------------------------------------------------------------------------------------------------
 template <typename T>
@@ -113,6 +113,7 @@ void CReallocate<T>::changerTaille(int nouvelleTaille)
 
         delete[] m_ptrTab;
         m_tailleActuelle = 0;
+        m_ptrTab = nullptr;
     }
     else if (nouvelleTaille > 0)
     {
